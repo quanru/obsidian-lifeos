@@ -74,6 +74,33 @@ const moveAssetsPlugin = {
     });
   },
 };
+// Obsidian forwards pointer events between popout windows. A forwarded
+// Window cannot be passed to Node.contains in rc-trigger's outside-click hook.
+const popoutClicks = {
+  name: 'obsidian-popout-clicks',
+  setup(build) {
+    build.onLoad(
+      { filter: /[\\/]@rc-component[\\/]trigger[\\/](es|lib)[\\/]hooks[\\/]useWinClick\.js$/ },
+      async ({ path }) => {
+        const source = await fs.promises.readFile(path, 'utf8');
+        const start = 'function onTriggerClose(e) {';
+        if (!source.includes(start)) throw new Error('Review rc-trigger popout handling after dependency update');
+        return {
+          contents: source.replace(
+            start,
+            start +
+              `
+          const origin = e.composedPath?.()[0] || e.target;
+          if (!(origin instanceof popupEle.ownerDocument.defaultView.Node)) return;
+        `,
+          ),
+          loader: 'js',
+        };
+      },
+    );
+  },
+};
+
 const context = await esbuild.context({
   banner: {
     js: banner,
@@ -104,6 +131,7 @@ const context = await esbuild.context({
   minify: prod,
   outfile: 'main.js',
   plugins: [
+    popoutClicks,
     renameCssPlugin,
     moveAssetsPlugin,
     lessLoader({
