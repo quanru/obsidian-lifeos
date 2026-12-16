@@ -1,3 +1,7 @@
+import { DisplayFields } from '../../display/Preferences';
+import { pickerFields } from '../../display/picker';
+import { resetNoteIcon } from '../../NoteIcon';
+import { NoteIcon, NoteIconPreference } from '../../NoteIcon';
 import { normalizeWorkspaceLocale } from '../../onboarding/locale';
 import { ThemeSettings } from '../../theme/ThemeSettings';
 import { themeSettingsMessages } from '../../theme/messages';
@@ -51,6 +55,18 @@ export const SettingTab = (props: { settings: PluginSettings; saveSettings: (set
 
   const localeKey = normalizeLocale(settings.locale || locale?.locale || getLocale());
   const localeMap = getI18n(localeKey);
+  const appearance: Record<string, string> = {
+    en: 'Appearance',
+    zh: '外观',
+    'zh-tw': '外觀',
+    ja: '外観',
+    ko: '모양',
+    de: 'Darstellung',
+    fr: 'Apparence',
+    es: 'Apariencia',
+    pt: 'Aparência',
+    ar: 'المظهر',
+  };
 
   return (
     <ConfigProvider localeKey={localeKey}>
@@ -94,12 +110,22 @@ export const SettingTab = (props: { settings: PluginSettings; saveSettings: (set
           items={[
             {
               key: 'product',
-              label: productMessages(localeKey).title,
+              label: (
+                <>
+                  <NoteIcon kind="book-open" />
+                  {productMessages(localeKey).title}
+                </>
+              ),
               children: app && <ProductSettings app={app} settings={settings} locale={localeKey} />,
             },
             {
               key: 'capture',
-              label: captureSettingsMessages(localeKey).title,
+              label: (
+                <>
+                  <NoteIcon kind="square-pen" />
+                  {captureSettingsMessages(localeKey).title}
+                </>
+              ),
               children: app && (
                 <CaptureSettings
                   app={app}
@@ -115,7 +141,12 @@ export const SettingTab = (props: { settings: PluginSettings; saveSettings: (set
             },
             {
               key: 'periodic',
-              label: localeMap.SETTING_PERIODIC_NOTES,
+              label: (
+                <>
+                  <NoteIcon kind="calendar" />
+                  {localeMap.SETTING_PERIODIC_NOTES}
+                </>
+              ),
               children: (
                 <>
                   <Form.Item name="usePeriodicNotes" label={localeMap.SETTING_TURN_ON}>
@@ -198,13 +229,7 @@ export const SettingTab = (props: { settings: PluginSettings; saveSettings: (set
                           ]}
                         />
                       </Form.Item>
-                      <Form.Item
-                        help={localeMap.SETTING_CHINESE_CALENDAR_HELP}
-                        name="useChineseCalendar"
-                        label={localeMap.SETTING_CHINESE_CALENDAR}
-                      >
-                        <Switch />
-                      </Form.Item>
+
                       <Form.Item
                         help={localeMap.SETTING_ADVANCED_SETTINGS_HELP}
                         name="usePeriodicAdvanced"
@@ -355,8 +380,45 @@ export const SettingTab = (props: { settings: PluginSettings; saveSettings: (set
             },
             {
               key: 'para',
-              label: themeSettingsMessages(localeKey).title,
+              label: (
+                <>
+                  <NoteIcon kind="folder" />
+                  {themeSettingsMessages(localeKey).title}
+                </>
+              ),
               children: <ThemeSettings settings={settings} locale={localeKey} folders={folders} files={files} />,
+            },
+            {
+              key: 'appearance',
+              label: appearance[localeKey] ?? appearance[localeKey.split('-')[0]] ?? appearance.en,
+              children: (
+                <>
+                  <NoteIconPreference locale={localeKey} />
+                  {app && (
+                    <DisplayFields
+                      app={app}
+                      id="periodic-para"
+                      zh={localeKey.startsWith('zh')}
+                      schema={pickerFields}
+                      reset={() => resetNoteIcon(app)}
+                    >
+                      <NoteIcon kind="calendar" />
+                      <button type="button" disabled>
+                        14
+                      </button>
+                    </DisplayFields>
+                  )}
+                  {settings.usePeriodicNotes && (
+                    <Form.Item
+                      help={localeMap.SETTING_CHINESE_CALENDAR_HELP}
+                      name="useChineseCalendar"
+                      label={localeMap.SETTING_CHINESE_CALENDAR}
+                    >
+                      <Switch />
+                    </Form.Item>
+                  )}
+                </>
+              ),
             },
           ]}
         />

@@ -1,6 +1,21 @@
 .periodic-para-setting-tab {
   .lifeos-capture-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .lifeos-capture-default-summary { margin-bottom: 12px; overflow-wrap: anywhere; }
+  .ant-tabs {
+    container-type: inline-size;
+  }
+
+  @container (max-width: 440px) {
+    .ant-tabs-nav-list .ant-tabs-tab {
+      padding-inline: 2px;
+      font-size: 12px;
+
+      &[data-node-key="appearance"] {
+        flex-grow: 1.25;
+      }
+    }
+  }
+
   .ant-tabs-nav-list {
     display: flex;
     justify-content: space-around;
@@ -12,6 +27,13 @@
   }
 
   .ant-tabs-tab {
+    min-width: 0;
+    padding-inline: 4px;
+    .ant-tabs-tab-btn {
+      white-space: normal;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
     flex: 1;
     display: flex;
     justify-content: center;
@@ -19,6 +41,15 @@
 
   .ant-tabs-tab + .ant-tabs-tab {
     margin-left: 0;
+  }
+
+  .ant-form-item .ant-form-item-label {
+    white-space: normal;
+    > label {
+      height: auto;
+      min-height: 32px;
+      overflow-wrap: anywhere;
+    }
   }
 
   .ant-form-item {

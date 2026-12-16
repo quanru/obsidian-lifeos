@@ -1,3 +1,5 @@
+import { Surface } from '../display/Preferences';
+import { pickerCSS } from '../display/picker';
 import type { Locale } from 'antd/es/locale';
 import { PluginSettingTab, debounce } from 'obsidian';
 import type { App } from 'obsidian';
@@ -104,6 +106,7 @@ export class SettingTabView extends PluginSettingTab {
           locale: this.locale,
         }}
       >
+        <Surface app={this.app} id="periodic-para" extra={pickerCSS} />
         <SettingTab settings={this.settings} saveSettings={saveSettings} />
       </AppContext.Provider>,
     );

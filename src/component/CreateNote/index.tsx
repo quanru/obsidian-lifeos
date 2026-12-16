@@ -1,3 +1,4 @@
+import { NoteIcon } from '../../NoteIcon';
 import { ThemeCreateFields } from '../../theme/ThemeCreateFields';
 import { createThemeNote } from '../../theme/create';
 import { themeSettingsMessages } from '../../theme/messages';
@@ -266,7 +267,7 @@ export const CreateNote = (props: { width: number }) => {
 
     const cell = (
       <>
-        <span>{badgeText}</span>
+        <span className={date.day() === 0 || date.day() === 6 ? 'note-weekend' : undefined}>{badgeText}</span>
         {settings?.useChineseCalendar && (
           <>
             <span className="chinese-cal">{chineseCalendarText}</span>
@@ -309,7 +310,7 @@ export const CreateNote = (props: { width: number }) => {
           <div className="ant-picker-cell-inner" onClick={(e) => onClick(value, e)}>
             <div className="cell-container">
               <span className="week-dot">•</span>
-              <span>{badgeText}</span>
+              <span className={date.day() === 0 || date.day() === 6 ? 'note-weekend' : undefined}>{badgeText}</span>
             </div>
           </div>
         );
@@ -401,8 +402,12 @@ export const CreateNote = (props: { width: number }) => {
               textAlign: 'center',
             }}
           >
-            <Radio.Button value={PERIODIC}>{localeMap[PERIODIC]}</Radio.Button>
+            <Radio.Button value={PERIODIC}>
+              <NoteIcon kind="calendar" />
+              {localeMap[PERIODIC]}
+            </Radio.Button>
             <Radio.Button value={PARA}>
+              <NoteIcon kind="folder" />
               {settings?.usePARANotes ? localeMap[PARA] : themeSettingsMessages(localeKey).title}
             </Radio.Button>
           </Radio.Group>

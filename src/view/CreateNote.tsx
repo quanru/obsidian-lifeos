@@ -1,3 +1,5 @@
+import { Surface } from '../display/Preferences';
+import { pickerCSS } from '../display/picker';
 import type { Locale } from 'antd/es/locale';
 import { ItemView, Platform, type WorkspaceLeaf, debounce } from 'obsidian';
 import React from 'react';
@@ -55,6 +57,7 @@ export class CreateNoteView extends ItemView {
           locale: this.plugin.locale,
         }}
       >
+        <Surface app={this.app} id="periodic-para" extra={pickerCSS} />
         <CreateNote width={this.containerEl.innerWidth} />
       </AppContext.Provider>,
     );

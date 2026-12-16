@@ -1,3 +1,4 @@
+import { prependNoteIcon } from '../NoteIcon';
 import dayjs from 'dayjs';
 import { Modal, Notice, Setting, TFile } from 'obsidian';
 import { QuickCaptureModal } from '../capture/QuickCaptureModal';
@@ -63,6 +64,7 @@ export class OnboardingModal extends Modal {
     this.modalEl.dir = this.locale === 'ar' ? 'rtl' : 'ltr';
     this.contentEl.empty();
     this.setTitle(t.setupTitle);
+    prependNoteIcon(this.app, this.titleEl, 'book-open');
     this.contentEl.createEl('p', { cls: 'lifeos-onboarding-description', text: t.setupDescription });
 
     const entry = entryMessages(this.locale);
@@ -205,6 +207,7 @@ export class OnboardingModal extends Modal {
     this.modalEl.dir = this.locale === 'ar' ? 'rtl' : 'ltr';
     this.contentEl.empty();
     this.setTitle(t.setupCompleteTitle);
+    prependNoteIcon(this.app, this.titleEl, 'book-open');
     this.contentEl.createEl('p', { cls: 'lifeos-onboarding-description', text: t.setupCompleteDescription });
 
     const summary = this.contentEl.createDiv({ cls: 'lifeos-onboarding-summary' });

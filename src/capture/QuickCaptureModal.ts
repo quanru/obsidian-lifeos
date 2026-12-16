@@ -1,3 +1,4 @@
+import { prependNoteIcon } from '../NoteIcon';
 import { Component, type EventRef, Modal, Notice, Scope, TFile, setIcon } from 'obsidian';
 import type LifeOS from '../main';
 import { CaptureFilterBar } from './FilterBar';
@@ -64,6 +65,7 @@ export class QuickCaptureModal extends Modal {
     this.contentEl.dir = this.plugin.getCurrentLocaleKey().startsWith('ar') ? 'rtl' : 'ltr';
     this.modalEl.dir = this.plugin.getCurrentLocaleKey().toLowerCase().startsWith('ar') ? 'rtl' : 'ltr';
     this.setTitle(this.kind === 'task' ? `${this.m.title} · ${this.m.task}` : this.m.title);
+    prependNoteIcon(this.app, this.titleEl, 'square-pen');
     this.contentEl.createEl('p', {
       cls: 'lifeos-quick-capture-description',
       text: this.m.description,
@@ -96,6 +98,7 @@ export class QuickCaptureModal extends Modal {
       (kind) => {
         this.kind = kind;
         this.setTitle(kind === 'task' ? `${this.m.title} · ${this.m.task}` : this.m.title);
+        prependNoteIcon(this.app, this.titleEl, 'square-pen');
       },
     );
     this.pendingDefaults = defaultThemePaths(this.plugin.settings.quickCaptureDefaultThemes).length > 0;
