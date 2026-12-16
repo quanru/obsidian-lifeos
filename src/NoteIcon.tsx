@@ -1,3 +1,4 @@
+import { iconMode, setMode, onDisplayChange } from './display/presets';
 import React, { useSyncExternalStore } from 'react';
 import { useApp } from './hooks/useApp';
 import art from './kubai.json';
@@ -5,17 +6,19 @@ import art from './kubai.json';
 const preference = 'periodic-para:iconStyle';
 const subscribers = new Set<() => void>();
 function subscribe(update: () => void) {
+  const off = onDisplayChange(update);
   subscribers.add(update);
   return () => {
+    off();
     subscribers.delete(update);
   };
 }
 
-function useMonochrome() {
+export function useMonochrome() {
   const app = useApp()?.app;
   return useSyncExternalStore(
     subscribe,
-    () => app?.loadLocalStorage?.(preference) !== 'duo',
+    () => iconMode(app, 'periodic-para', preference) !== 'duo',
     () => true,
   );
 }
@@ -32,7 +35,7 @@ export function prependNoteIcon(app: import('obsidian').App, title: HTMLElement,
   image.alt = '';
   image.width = image.height = 21;
   image.style.cssText = 'vertical-align:middle;margin-inline-end:8px';
-  image.src = imageSource(art.icons[kind][app.loadLocalStorage(preference) !== 'duo' ? 1 : 0]);
+  image.src = imageSource(art.icons[kind][iconMode(app, 'periodic-para', preference) !== 'duo' ? 1 : 0]);
   title.prepend(image);
 }
 
@@ -73,7 +76,7 @@ export function NoteIconPreference({ locale }: { locale: string }) {
           className="dropdown"
           value={mono ? 'mono' : 'duo'}
           onChange={(e) => {
-            app?.saveLocalStorage(preference, e.target.value);
+            if (app) setMode(app, 'periodic-para', preference, e.target.value);
             for (const update of subscribers) update();
           }}
         >

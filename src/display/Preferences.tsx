@@ -1,41 +1,63 @@
+import { current, link, onDisplayChange, presetBar, presetLabels, changeDisplay } from './presets';
 import type { App } from 'obsidian';
 import React, { useSyncExternalStore, useRef, useLayoutEffect } from 'react';
-import { type Field, type Choices, fields, common, keyFor, read, save, subscribe, css } from './display';
+import { type Field, type Choices, fields, common, read, save, subscribe, css } from './display';
+function watch(fn: () => void) {
+  const a = subscribe(fn),
+    b = onDisplayChange(fn);
+  return () => {
+    a();
+    b();
+  };
+}
 export function usePreferences(app?: App, id = '') {
-  const raw = useSyncExternalStore(subscribe, () => app?.loadLocalStorage?.(keyFor(id)) || '');
+  const raw = useSyncExternalStore(watch, () => current(app, id));
   return React.useMemo(() => read(raw), [raw]);
 }
 export function DisplayFields({
   app,
   id,
-  zh,
+
   schema,
+  locale,
+  mono,
+  setColor,
   reset,
   children,
 }: {
   app: App;
   id: string;
-  zh: boolean;
+
   schema: Field[];
+  locale: string;
+  mono: boolean;
+  setColor: (duo: boolean) => void;
   reset: () => void;
   children: React.ReactNode;
 }) {
   const host = useRef<HTMLDivElement>(null);
 
-  const schemaKey = JSON.stringify(schema);
   const [revision, refresh] = React.useReducer((n: number) => n + 1, 0);
+  const bar = useRef<HTMLDivElement>(null);
+  const labels = presetLabels(locale);
+  useLayoutEffect(() => {
+    presetBar(bar.current!, app, id, locale, () => mono, setColor, refresh);
+  }, [app, id, locale, mono, setColor, revision]);
+  const schemaKey = JSON.stringify(schema);
+
   useLayoutEffect(() => {
     const el = host.current!;
     el.replaceChildren();
-    fields(el, [...common, ...JSON.parse(schemaKey)], zh, read(app.loadLocalStorage(keyFor(id))), (key, value) => {
-      const next = read(app.loadLocalStorage(keyFor(id)));
+    fields(el, [...common, ...JSON.parse(schemaKey)], locale, read(current(app, id)), (key, value) => {
+      const next = read(current(app, id));
       if (value) next[key] = value;
       else delete next[key];
-      save(app, id, next);
+      changeDisplay(app, id, next);
     });
-  }, [app, id, schemaKey, zh, revision]);
+  }, [app, id, schemaKey, locale, revision]);
   return (
     <>
+      <div ref={bar} />
       <div
         className="ap-preview"
         style={{
@@ -49,20 +71,21 @@ export function DisplayFields({
           gap: 8,
         }}
       >
+        <span style={{ fontSize: 'var(--font-ui-small)', color: 'var(--text-muted)', width: '100%' }}>{labels[5]}</span>
         {children}
-        <span style={{ color: 'var(--text-accent)' }}>{zh ? '实时预览' : 'Live preview'}</span>
       </div>
       <div ref={host} />
       <button
         type="button"
         style={{ marginBlock: 12 }}
         onClick={() => {
+          link(app, id, false, mono);
           save(app, id, {});
           reset();
           refresh();
         }}
       >
-        {zh ? '恢复图标和外观默认值' : 'Reset icons and display preferences'}
+        {labels[6]}
       </button>
     </>
   );

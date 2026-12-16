@@ -1,3 +1,6 @@
+import { useMonochrome } from '../../NoteIcon';
+import { setMode } from '../../display/presets';
+import { usePreferences } from '../../display/Preferences';
 import { DisplayFields } from '../../display/Preferences';
 import { pickerFields } from '../../display/picker';
 import { resetNoteIcon } from '../../NoteIcon';
@@ -25,6 +28,8 @@ import { TopBanner } from '../TopBanner';
 
 export const SettingTab = (props: { settings: PluginSettings; saveSettings: (settings: PluginSettings) => void }) => {
   const { app, locale } = useApp() || {};
+  const mono = useMonochrome();
+  const display = usePreferences(app, 'periodic-para');
   const { settings: initialSettings, saveSettings } = props;
   const [settings, setSetting] = useState(initialSettings);
   const [form] = Form.useForm();
@@ -398,14 +403,52 @@ export const SettingTab = (props: { settings: PluginSettings; saveSettings: (set
                     <DisplayFields
                       app={app}
                       id="periodic-para"
-                      zh={localeKey.startsWith('zh')}
+                      locale={localeKey}
+                      mono={mono}
+                      setColor={(duo) => setMode(app, 'periodic-para', 'periodic-para:iconStyle', duo ? 'duo' : 'mono')}
                       schema={pickerFields}
                       reset={() => resetNoteIcon(app)}
                     >
-                      <NoteIcon kind="calendar" />
-                      <button type="button" disabled>
-                        14
-                      </button>
+                      <div
+                        style={{
+                          display: 'grid',
+                          gridTemplateColumns: 'repeat(7,minmax(0,1fr))',
+                          width: '100%',
+                          gap: 3,
+                        }}
+                      >
+                        {Array.from({ length: 14 }, (_, i) => (
+                          <div
+                            key={i}
+                            style={{
+                              display: 'grid',
+                              placeItems: 'center',
+                              height: Number(display.picker || 36),
+                              borderRadius: 'var(--radius-s)',
+                              background:
+                                i === 5 ? display.selected || 'var(--interactive-accent)' : 'var(--background-primary)',
+                              color: i === 5 ? 'var(--text-on-accent)' : i % 7 >= 5 ? display.weekend : undefined,
+                              boxShadow:
+                                i === 3
+                                  ? 'inset 0 0 0 2px ' + (display.today || 'var(--interactive-accent)')
+                                  : undefined,
+                            }}
+                          >
+                            {i + 9}
+                            {[1, 4, 8].includes(i) && (
+                              <span
+                                style={{
+                                  height: display.mark === 'bar' ? 2 : 6,
+                                  width: display.mark === 'bar' ? 10 : 6,
+                                  borderRadius: display.mark === 'square' ? 0 : 5,
+                                  background: display.mark === 'ring' ? 'transparent' : 'var(--interactive-accent)',
+                                  border: '1px solid var(--interactive-accent)',
+                                }}
+                              />
+                            )}
+                          </div>
+                        ))}
+                      </div>
                     </DisplayFields>
                   )}
                   {settings.usePeriodicNotes && (

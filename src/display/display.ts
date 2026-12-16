@@ -1,3 +1,4 @@
+import translations from './appearance.json';
 import type { App } from 'obsidian';
 
 export type Choices = Record<string, string>;
@@ -34,14 +35,19 @@ export function read(raw: unknown): Choices {
     return {};
   }
 }
-export function text(label: string, zh: boolean) {
+const languages = ['zh-tw', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'ar'];
+export function text(label: string, locale: string) {
   const [a, b] = label.split('|');
-  return zh ? a : b || a;
+  const key = locale.toLowerCase().replace('_', '-');
+  const language = key === 'zh-tw' || key === 'zh-hant' ? 'zh-tw' : key.split('-')[0];
+  if (language === 'zh') return a;
+  const name = b || a;
+  return translations[name as keyof typeof translations]?.[languages.indexOf(language)] || name;
 }
 export function fields(
   host: HTMLElement,
   schema: Field[],
-  zh: boolean,
+  locale: string,
   values: Choices,
   change: (key: string, value: string) => void,
 ) {
@@ -51,14 +57,14 @@ export function fields(
     if (groups[key]) {
       const h = doc.createElement('h4');
       h.style.marginBlock = '20px 4px';
-      h.textContent = text(groups[key], zh);
+      h.textContent = text(groups[key], locale);
       host.append(h);
     }
 
     const row = doc.createElement('div');
     row.style.cssText =
       'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:var(--pref-gap,8px) 0;border-bottom:1px solid var(--background-modifier-border)';
-    const title = text(label, zh) + (suffix ? ' · ' + suffix : '');
+    const title = text(label, locale) + (suffix ? ' · ' + suffix : '');
     row.append(title);
     const controls = doc.createElement('div');
     controls.style.cssText = 'display:flex;align-items:center;gap:6px';
@@ -70,7 +76,7 @@ export function fields(
         const [v, name] = item.split(':');
         const option = doc.createElement('option');
         option.value = v;
-        option.textContent = text(name, zh);
+        option.textContent = text(name, locale);
         input.append(option);
       }
       input.value = values[key] || '';
@@ -85,7 +91,7 @@ export function fields(
       input.setAttribute('aria-label', title);
       const reset = doc.createElement('button');
       reset.type = 'button';
-      reset.textContent = zh ? '默认' : 'Default';
+      reset.textContent = text('默认|Default', locale);
       reset.disabled = !values[key];
       reset.onclick = () => {
         input.value = fallback;

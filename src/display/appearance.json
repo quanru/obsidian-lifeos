@@ -1,0 +1,101 @@
+{
+  "General": ["一般", "一般", "일반", "Allgemein", "Général", "General", "Geral", "عام"],
+  "Icon size": [
+    "圖示大小",
+    "アイコンサイズ",
+    "아이콘 크기",
+    "Symbolgröße",
+    "Taille des icônes",
+    "Tamaño de iconos",
+    "Tamanho dos ícones",
+    "حجم الأيقونات"
+  ],
+  "Accent color": [
+    "強調色",
+    "アクセントカラー",
+    "강조색",
+    "Akzentfarbe",
+    "Couleur d’accent",
+    "Color de acento",
+    "Cor de destaque",
+    "لون التمييز"
+  ],
+  "Density": ["介面密度", "表示密度", "화면 밀도", "Dichte", "Densité", "Densidad", "Densidade", "الكثافة"],
+  "Corners": ["圓角", "角の丸み", "모서리", "Ecken", "Angles", "Esquinas", "Cantos", "الزوايا"],
+  "Motion": ["動畫", "アニメーション", "애니메이션", "Animation", "Animations", "Animación", "Animações", "الحركة"],
+  "Interface font": [
+    "介面字級",
+    "文字サイズ",
+    "화면 글꼴 크기",
+    "Schriftgröße",
+    "Taille du texte",
+    "Tamaño del texto",
+    "Tamanho do texto",
+    "خط الواجهة"
+  ],
+  "Default": ["預設", "既定", "기본값", "Standard", "Par défaut", "Predeterminado", "Padrão", "افتراضي"],
+  "Small": ["小", "小", "작게", "Klein", "Petit", "Pequeño", "Pequeno", "صغير"],
+  "Large": ["大", "大", "크게", "Groß", "Grand", "Grande", "Grande", "كبير"],
+  "Square": ["方形", "四角", "사각형", "Eckig", "Carré", "Cuadrado", "Quadrado", "مربع"],
+  "Compact": ["緊湊", "コンパクト", "좁게", "Kompakt", "Compact", "Compacto", "Compacto", "مضغوط"],
+  "Relaxed": ["寬鬆", "ゆったり", "넓게", "Locker", "Aéré", "Amplio", "Espaçoso", "واسع"],
+  "Off": ["關閉", "オフ", "끄기", "Aus", "Désactivé", "Desactivado", "Desligado", "إيقاف"],
+  "On": ["開啟", "オン", "켜기", "Ein", "Activé", "Activado", "Ativado", "تشغيل"],
+  "Show": ["顯示", "表示", "표시", "Anzeigen", "Afficher", "Mostrar", "Mostrar", "عرض"],
+  "Hide": ["隱藏", "非表示", "숨김", "Ausblenden", "Masquer", "Ocultar", "Ocultar", "إخفاء"],
+  "Yes": ["是", "はい", "예", "Ja", "Oui", "Sí", "Sim", "نعم"],
+  "No": ["否", "いいえ", "아니요", "Nein", "Non", "No", "Não", "لا"],
+  "Today": ["今天", "今日", "오늘", "Heute", "Aujourd’hui", "Hoy", "Hoje", "اليوم"],
+  "Weekends": [
+    "週末",
+    "週末",
+    "주말",
+    "Wochenenden",
+    "Week-ends",
+    "Fines de semana",
+    "Fins de semana",
+    "نهاية الأسبوع"
+  ],
+  "Date picker": [
+    "日期選擇器",
+    "日付選択",
+    "날짜 선택기",
+    "Datumsauswahl",
+    "Sélecteur de date",
+    "Selector de fecha",
+    "Seletor de data",
+    "اختيار التاريخ"
+  ],
+  "Selected date": [
+    "選取日期",
+    "選択日",
+    "선택한 날짜",
+    "Gewähltes Datum",
+    "Date choisie",
+    "Fecha elegida",
+    "Data escolhida",
+    "التاريخ المحدد"
+  ],
+  "Existing note marker": [
+    "已有筆記標記",
+    "既存ノートの印",
+    "기존 노트 표시",
+    "Notizmarkierung",
+    "Repère des notes",
+    "Marca de notas",
+    "Marca de notas",
+    "علامة الملاحظة"
+  ],
+  "Ring": ["圓環", "リング", "고리", "Ring", "Anneau", "Anillo", "Anel", "حلقة"],
+  "Bar": ["短線", "線", "막대", "Balken", "Barre", "Barra", "Barra", "شريط"],
+  "Lunar calendar font": [
+    "農曆字級",
+    "旧暦の文字サイズ",
+    "음력 글꼴 크기",
+    "Mondkalender-Schrift",
+    "Police du calendrier lunaire",
+    "Fuente del calendario lunar",
+    "Fonte do calendário lunar",
+    "خط التقويم القمري"
+  ]
+}
