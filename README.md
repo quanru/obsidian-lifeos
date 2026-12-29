@@ -1,4 +1,4 @@
-<p align="center"><a title="中文版本" href="https://github.com/quanru/obsidian-example-lifeos/tree/main/examples/zh-cn">中文版本</a>  |  English Version</p>
+<p align="center"><a href="README-ZH.md">中文版本</a> | English Version</p>
 
 <a href="https://obsidian.md/blog/2024-goty-winners/">🔥 LifeOS for Obsidian won the third place 🥉 in the Best Templates category at the 2024 Obsidian Gems of the Year awards!</a>
 
@@ -11,7 +11,7 @@
 <a href="https://trendshift.io/repositories/7903" target="_blank"><img src="https://trendshift.io/api/badge/repositories/7903" alt="quanru%2Fobsidian-example-LifeOS | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 
 - This is a plugin for [LifeOS](https://lifeos.vip), which assist in practicing the PARA method with periodic notes and [usememos](https://www.usememos.com/).
-- It is recommended to download the [LifeOS-example](https://github.com/quanru/obsidian-example-lifeos/archive/refs/heads/main.zip) to experience it.
+- [Download the open-source starter vaults](https://github.com/quanru/obsidian-example-lifeos/releases/latest) · [Which folder should I open?](docs/choose-a-starter.md) · [Check a theme task against its source](docs/check-theme-results.md)
 - For more tutorials, please go to [LifeOS for Obsidian Official Site](https://lifeos.vip/)
 
 ![](https://obsidian-life-os.pages.dev/plugin/periodic-para-plugin-en.png)

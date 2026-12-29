@@ -2,7 +2,7 @@
 
 > Previously Used Name: Obsidian Periodic PARA
 
-<p align="center"><a title="中文版本" href="https://github.com/quanru/obsidian-periodic-para/blob/main/README-ZH.md">中文版本</a>  |  English Version</p>
+<p align="center">中文版本 | <a href="README.md">English Version</a></p>
 
 <a href="https://obsidian.md/blog/2024-goty-winners/">🔥 LifeOS for Obsidian won the third place 🥉 in the Best Templates category at the 2024 Obsidian Gems of the Year awards!</a>
 
@@ -11,7 +11,7 @@
 </a>
 
 - This is a plugin for [LifeOS](https://quanru.github.io/2023/07/08/Building%20my%20second%20brain%20%F0%9F%A7%A0%20with%20Obsidian/), which assist in practicing the PARA method with periodic notes and [usememos](https://www.usememos.com/).
-- It is recommended to download the [LifeOS-example](https://github.com/quanru/obsidian-example-LifeOS/tree/main) to experience it.
+- [下载开源示例库](https://github.com/quanru/obsidian-example-lifeos/releases/latest) · [解压后四个库选哪个？](docs/choose-a-starter.md) · [主题待办核对练习](docs/check-theme-results.md)
 - For more tutorials, please go to [LifeOS for Obsidian Official Site](https://lifeos.vip/)
 
 ![](https://obsidian-life-os.pages.dev/plugin/periodic-para-plugin-en.png)
